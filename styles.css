@@ -639,6 +639,88 @@ input[type="range"]::-moz-range-thumb {
   letter-spacing: 0.06em;
 }
 
+/* ── SUCCESS MODAL POPUP ── */
+.success-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 15, 12, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.success-modal-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.success-modal-content {
+  background: var(--bg);
+  border: 1px solid var(--border-dim);
+  padding: 48px;
+  max-width: 460px;
+  width: 90%;
+  text-align: center;
+  transform: translateY(20px);
+  transition: transform 0.4s ease;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.success-modal-overlay.visible .success-modal-content {
+  transform: translateY(0);
+}
+
+.success-modal-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+
+.success-modal-title {
+  font-family: 'Cormorant', serif;
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.success-modal-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-faint);
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.success-modal-btn {
+  background: transparent;
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 12px 32px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.success-modal-btn:hover {
+  background: rgba(196,163,90,0.1);
+}
+
 /* ── RESPONSIVE ADDITIONS ── */
 @media (max-width: 900px) {
   .ba-grid { grid-template-columns: 1fr; }

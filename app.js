@@ -119,20 +119,74 @@
 
 
 /* ─── PILOT FORM HANDLER ─── */
-// Form is handled by FormSubmit.co via the form's action attribute.
-// The JS below handles the success redirect and UX.
 (function () {
   const form = document.getElementById('pilot-form');
   const successEl = document.getElementById('form-success');
+  const submitBtn = form ? form.querySelector('.pilot-submit') : null;
   if (!form) return;
 
-  // If user lands back on page with ?submitted=true, show success
-  if (window.location.search.includes('submitted=true')) {
-    form.style.display = 'none';
-    if (successEl) successEl.classList.add('show');
-    // Scroll to pilot section
-    const pilot = document.getElementById('pilot');
-    if (pilot) pilot.scrollIntoView({ behavior: 'smooth' });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); // Prevent the default form redirect
+
+    if (submitBtn) {
+      submitBtn.textContent = 'Sending...';
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.7';
+    }
+
+    const formData = new FormData(form);
+
+    fetch(form.action, {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'Accept': 'application/json'
+      }
+    })
+    .then(response => {
+      if (response.ok) {
+        // Show success inline
+        form.style.display = 'none';
+        if (successEl) successEl.classList.add('show');
+        
+        // Show full-screen popup modal
+        showSuccessModal();
+      } else {
+        alert('Oops! There was a problem submitting your form. Please try again.');
+        if (submitBtn) {
+          submitBtn.textContent = 'Submit Pilot Application';
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+        }
+      }
+    })
+    .catch(error => {
+      alert('Oops! There was a problem submitting your form. Please try again.');
+      if (submitBtn) {
+        submitBtn.textContent = 'Submit Pilot Application';
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+      }
+    });
+  });
+
+  function showSuccessModal() {
+    const modal = document.createElement('div');
+    modal.className = 'success-modal-overlay';
+    modal.innerHTML = `
+      <div class="success-modal-content">
+        <div class="success-modal-icon">✓</div>
+        <h3 class="success-modal-title">Application Received</h3>
+        <p class="success-modal-text">Thank you for your interest in Molros AI. We have received your details and will get back to you within 48 hours.</p>
+        <button class="success-modal-btn" onclick="this.closest('.success-modal-overlay').remove()">Done</button>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    // Trigger animation
+    setTimeout(() => {
+      modal.classList.add('visible');
+    }, 10);
   }
 })();
 
